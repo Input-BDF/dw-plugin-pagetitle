@@ -145,6 +145,7 @@ class action_plugin_pagetitle extends DokuWiki_Action_Plugin
 
         // check title metadata whether cache files should be purged
         $title = p_get_metadata($cache->page, 'title', METADATA_DONT_RENDER);
+        $request = false;
         switch ($cache->mode) {
             case 'i': // instruction cache
                 $request = ($title == $cache->page);
@@ -163,9 +164,7 @@ class action_plugin_pagetitle extends DokuWiki_Action_Plugin
     // compatibility
     private function getIndexer()
     {
-        return is_callable([Indexer::class, 'getInstance'])
-            ? Indexer::getInstance()
-            : idx_get_indexer();
+        return new \dokuwiki\Search\MetadataSearch;
     }
 
 }
